@@ -4,7 +4,7 @@
 
 Envie uma imagem: a plataforma **gera uma legenda descritiva** (no navegador), **traduz** para outro idioma (Node.js) e **narra o texto em áudio** (Python/Flask). Ela também tem um **assistente com RAG** que responde perguntas sobre uma base de conhecimento própria, citando as fontes.
 
-> Projeto acadêmico da disciplina *IA Generativa Avançada*. A empresa "EduVerso" e os dados da base de conhecimento são fictícios.
+> Projeto acadêmico da disciplina *IA Generativa Avançada* (UniFECAF), por **Luis Henrique Lacerda** (RA 115120). A empresa "EduVerso" e os dados da base de conhecimento são fictícios.
 
 ---
 

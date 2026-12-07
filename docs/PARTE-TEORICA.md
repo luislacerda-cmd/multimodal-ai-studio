@@ -1,8 +1,8 @@
 # Multimodal AI Studio: Parte Teórica (Análise e Discussão)
 
-**Disciplina:** IA Generativa Avançada
-**Aluno(a):** _[seu nome]_
-**Repositório:** _[link do GitHub]_ · **Vídeo pitch:** _[link]_
+**Instituição:** UniFECAF · **Disciplina:** IA Generativa Avançada
+**Aluno:** Luis Henrique Lacerda · **RA:** 115120
+**Repositório:** <https://github.com/luislacerda-cmd/multimodal-ai-studio> · **Vídeo pitch:** _[link]_
 
 ---
 
