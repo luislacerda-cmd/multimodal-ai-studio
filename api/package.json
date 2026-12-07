@@ -1,0 +1,20 @@
+{
+  "name": "multimodal-ai-studio-api",
+  "version": "1.0.0",
+  "description": "Backend Node.js: tradução (NLLB-200), RAG (embeddings + SQLite + Qwen2.5) e gateway para o serviço de áudio",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "reindex": "node src/reindex.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}

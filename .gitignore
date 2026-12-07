@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.models/
+api/data/
+.venv/
+__pycache__/
+audio_cache/
+.env
+*.log
+.claude/

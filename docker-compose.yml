@@ -1,0 +1,49 @@
+# Sobe a plataforma completa: docker compose up --build
+# Acesse: http://localhost:8080
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  api:
+    build: ./api
+    environment:
+      TTS_URL: http://tts:5000
+      WARMUP: "true"
+      RAG_USE_LLM: ${RAG_USE_LLM:-true}
+      LLM_MODEL: ${LLM_MODEL:-onnx-community/Qwen2.5-1.5B-Instruct}
+    volumes:
+      - ./knowledge:/knowledge:ro   # base de conhecimento editável sem rebuild
+      - api-models:/models          # modelos baixados ficam persistidos
+      - api-data:/data              # banco SQLite com os embeddings
+    depends_on:
+      - tts
+    deploy:
+      resources:
+        limits:
+          memory: 9g   # NLLB + Qwen 1.5B + embeddings ocupam ~5,5 GB parados, com picos na inferência
+    restart: unless-stopped
+
+  tts:
+    build: ./tts-service
+    environment:
+      BARK_MODEL: ${BARK_MODEL:-suno/bark-small}
+      TORCH_THREADS: ${TORCH_THREADS:-6}
+    volumes:
+      - tts-models:/models
+      - tts-audio:/audio_cache
+    deploy:
+      resources:
+        limits:
+          memory: 6g
+    restart: unless-stopped
+
+volumes:
+  api-models:
+  api-data:
+  tts-models:
+  tts-audio:

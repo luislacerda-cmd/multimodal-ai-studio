@@ -1,0 +1,12 @@
+flask>=3.0,<4
+flask-cors>=5.0
+gunicorn>=23.0; platform_system != "Windows"
+numpy>=1.26
+scipy>=1.13
+# Bark e VITS (MMS-TTS) estão disponíveis na série 4.x do Transformers
+transformers>=4.46,<5
+# downloads mais rápidos do Hugging Face Hub (armazenamento Xet)
+hf_xet>=1.1
+# torch: instale a versão CPU (ver README):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.4
