@@ -205,13 +205,36 @@ Exemplo de RAG:
 
 ## 8. Evidências de funcionamento
 
-As capturas de tela ficam em [`docs/screenshots/`](docs/screenshots/):
+Capturas da aplicação rodando via Docker Compose em `http://localhost:8080` (notebook Ryzen 7 4800H, sem GPU). Os arquivos ficam em [`docs/screenshots/`](docs/screenshots/).
 
-- `01-estudio-legenda.png`: imagem enviada e legenda gerada no navegador
-- `02-traducao.png`: tradução para português
-- `03-audio.png`: player com o áudio sintetizado
-- `04-rag.png`: pergunta à base de conhecimento com fontes
-- `05-docker.png`: containers em execução (`docker compose ps`)
+**1. Upload da imagem.** A barra inferior mostra os dois serviços online e os cinco modelos carregados.
+
+![Upload da imagem no Estúdio](docs/screenshots/01-upload-imagem.jpg)
+
+**2. Legenda gerada no navegador (ViT-GPT2, WebAssembly q8, inferência 2,8 s) e traduzida pelo NLLB-200 no Node.js.**
+
+![Legenda e tradução](docs/screenshots/02-legenda-traducao.jpg)
+
+**3. Síntese de fala no Flask (MMS-TTS, 1,5 s), com player e download do WAV.**
+
+![Síntese de fala](docs/screenshots/03-sintese-fala.jpg)
+
+**4. RAG: resposta do Qwen2.5 baseada nos trechos recuperados do SQLite, com fontes e relevância.**
+
+![Resposta do RAG com fontes](docs/screenshots/04-rag-resposta-fontes.jpg)
+
+**5. RAG: pergunta fora da base. Nenhum trecho passa do limiar de relevância, então o sistema não inventa uma resposta.**
+
+![Pergunta fora da base](docs/screenshots/05-rag-fora-da-base.jpg)
+
+**6. Containers em execução** (saída de `docker compose ps`):
+
+```
+NAME                              SERVICE    STATUS                 PORTS
+multimodal-ai-studio-api-1        api        Up 2 hours (healthy)   3001/tcp
+multimodal-ai-studio-frontend-1   frontend   Up 2 hours             0.0.0.0:8080->80/tcp, [::]:8080->80/tcp
+multimodal-ai-studio-tts-1        tts        Up 2 hours (healthy)   5000/tcp
+```
 
 Vídeo pitch: _(link do vídeo aqui)_
 
